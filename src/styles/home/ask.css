@@ -1,0 +1,221 @@
+.ask {
+  width: var(--wide);
+  margin-inline: auto;
+  padding: clamp(5rem, 11vw, 8.5rem) var(--pad) 0;
+}
+.ask-board {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  align-items: center;
+  gap: clamp(2.5rem, 6vw, 6rem);
+}
+.ask-copy h2 {
+  max-width: 12ch;
+  font-size: var(--h2);
+  letter-spacing: var(--track-lg);
+  line-height: 1.1;
+  text-wrap: balance;
+}
+.ask-hint {
+  margin-top: 1.25rem;
+  color: var(--soft);
+  font-size: 1rem;
+}
+.ask-copy ul {
+  margin-top: clamp(1.25rem, 2vw, 1.75rem);
+  padding: 0;
+  list-style: none;
+}
+.ask-copy li {
+  background: var(--dash-h) top / 100% 1px no-repeat;
+}
+.ask-copy li:last-child {
+  background:
+    var(--dash-h) top / 100% 1px no-repeat,
+    var(--dash-h) bottom / 100% 1px no-repeat;
+}
+.ask-copy button {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  width: 100%;
+  min-height: 56px;
+  padding-block: 0.9rem;
+  color: var(--soft);
+  font-size: 1.125rem;
+  font-weight: var(--medium);
+  letter-spacing: var(--track-md);
+  line-height: 1.3;
+  text-align: left;
+  transition: color 0.2s;
+}
+.ask-copy button::before {
+  content: "";
+  flex: none;
+  width: 9px;
+  height: 9px;
+  background: #cfcac3;
+  transition: background-color 0.2s;
+}
+.ask-copy button:hover,
+.ask-copy .is-open button {
+  color: var(--ink);
+}
+.ask-copy .is-open button::before {
+  background: var(--coral);
+}
+.ask-copy button svg {
+  flex: none;
+  width: 30px;
+  height: 30px;
+  margin-left: auto;
+  padding: 9px;
+  border-radius: 999px;
+  background: var(--paper-2);
+  stroke: var(--ink);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  transition:
+    background-color 0.2s,
+    stroke 0.2s,
+    opacity 0.2s,
+    scale 0.3s var(--drift);
+}
+.ask-copy button:hover svg {
+  background: var(--ink);
+  stroke: #fff;
+}
+.ask-copy .is-open button {
+  cursor: default;
+}
+.ask-copy .is-open button svg {
+  opacity: 0;
+  scale: 0.5;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .is-waiting .is-open + li svg {
+    animation: ask-nudge 2.2s 1.2s infinite;
+  }
+}
+@keyframes ask-nudge {
+  from {
+    box-shadow: 0 0 0 0 rgb(255 92 56 / 0.55);
+  }
+  60%,
+  to {
+    box-shadow: 0 0 0 12px rgb(255 92 56 / 0);
+  }
+}
+.ask-answer {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition:
+    grid-template-rows 0.45s var(--drift),
+    opacity 0.3s;
+}
+.is-open > .ask-answer {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+.ask-answer p {
+  overflow: hidden;
+  max-width: 44ch;
+  padding-left: calc(9px + 0.75rem);
+  color: var(--soft);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+.is-open > .ask-answer p {
+  padding-bottom: 1.25rem;
+}
+.ask-board figcaption {
+  margin-bottom: 0.9rem;
+  color: var(--soft);
+  font-size: 15px;
+}
+.ask-plot {
+  position: relative;
+  padding-bottom: 3.5rem;
+}
+.ask-plot svg {
+  width: 100%;
+}
+.ask-plot rect {
+  fill: var(--ink);
+  transform-box: fill-box;
+  transform-origin: center;
+  transition:
+    transform 0.5s var(--drift),
+    fill 0.3s;
+}
+.ask-plot .is-dot {
+  fill: #cfcac3;
+  transform: scale(0.24);
+}
+.ask-plot .is-gone {
+  fill: #cfcac3;
+  transform: scale(0);
+}
+.ask-plot .is-key:is(rect) {
+  fill: var(--coral);
+}
+.ask-plot .is-quiet {
+  fill: #b9b4ad;
+}
+.ask-plot dl {
+  position: absolute;
+  inset: 0 0 3.5rem;
+  animation: ask-labels 0.5s 0.55s backwards;
+}
+@keyframes ask-labels {
+  from {
+    opacity: 0;
+  }
+}
+.ask-plot dl > div {
+  position: absolute;
+  padding-top: 0.7rem;
+  font-size: 15px;
+  line-height: 1.35;
+  white-space: nowrap;
+}
+.ask-plot dl > .is-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  right: 0;
+  height: 20%;
+  padding: 0;
+}
+.ask-plot dt {
+  color: var(--soft);
+}
+.ask-plot dd {
+  font-weight: var(--medium);
+}
+.ask-plot dd.is-key {
+  width: fit-content;
+  margin-left: -7px;
+  padding: 0 7px;
+  border-radius: 6px;
+  background: #ffe8e1;
+}
+@media (max-width: 899px) {
+  .ask-board {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2.25rem;
+  }
+  .ask-copy ul {
+    min-height: 19.5rem;
+  }
+  .ask-plot dl > div {
+    font-size: 13px;
+    letter-spacing: var(--track-lg);
+  }
+}
+@media (max-width: 480px) {
+  .ask-plot dl > div {
+    font-size: 11px;
+  }
+}

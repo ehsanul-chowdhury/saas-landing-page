@@ -1,0 +1,31 @@
+.landing:has(.lost) .footer {
+  margin-top: clamp(5rem, 11vw, 8.5rem);
+}
+.landing:has(.lost) .footer::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 1;
+  width: var(--wide);
+  height: 1px;
+  margin-inline: auto;
+  background: var(--dash-h);
+}
+.lost {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 1.25rem;
+  min-height: 70vh;
+  padding: 4rem 1.5rem;
+  text-align: center;
+}
+.lost h1 {
+  font-size: clamp(5rem, 14vw, 9rem);
+  letter-spacing: var(--track-xl);
+  line-height: 0.9;
+}
+.lost p {
+  max-width: 34ch;
+  color: var(--soft);
+}

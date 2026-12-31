@@ -1,0 +1,294 @@
+.make {
+  width: var(--wide);
+  margin-inline: auto;
+  padding: clamp(5rem, 11vw, 8.5rem) var(--pad) 0;
+}
+.make-cols {
+  display: grid;
+  gap: clamp(1.5rem, 4vw, 2rem);
+}
+.make-stage {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  place-items: center;
+  min-height: clamp(20rem, 38vw, 31rem);
+  padding: clamp(1rem, 4vw, 3rem);
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: var(--coral) url("/images/dither/coral.png") center / cover;
+}
+.make-card {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  place-items: center;
+  width: min(100%, 30rem);
+  min-height: clamp(12rem, 20vw, 15rem);
+  padding: clamp(1rem, 3vw, 2rem);
+  border-radius: var(--radius-in);
+  background: var(--card);
+  box-shadow: var(--shadow-float);
+}
+.gfx {
+  grid-area: 1 / 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  max-width: 100%;
+  gap: clamp(0.5rem, 1.5vw, 1rem);
+  opacity: 0;
+  scale: 0.985;
+  transition:
+    opacity 0.3s,
+    scale 0.3s;
+  font-size: 13px;
+}
+.gfx.is-on {
+  opacity: 1;
+  scale: 1;
+}
+.mini {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  padding: 12px;
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-sm);
+  color: var(--soft);
+}
+.mini .skel {
+  height: 6px;
+}
+.mini .bar {
+  width: 50%;
+  height: 9px;
+  border-radius: 3px;
+  background: var(--coral);
+}
+.mini small {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--faint);
+  font-size: 12px;
+}
+.mini-notes {
+  width: clamp(7.5rem, 16vw, 11rem);
+}
+.mini-brief {
+  flex: none;
+  min-width: 7.5rem;
+  padding-inline: 14px;
+  color: var(--ink);
+}
+.mini-brief span {
+  white-space: nowrap;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.mini-brief b {
+  min-width: 16px;
+  font-weight: var(--semibold);
+}
+.mini-field {
+  width: clamp(6.5rem, 14vw, 9.5rem);
+  color: var(--ink);
+}
+.mini-page {
+  width: clamp(8rem, 15vw, 11rem);
+}
+.dots {
+  display: flex;
+  gap: 5px;
+}
+.dots i {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--paper-2);
+}
+.make-wire {
+  flex: 0 3 auto;
+  min-width: 24px;
+  width: clamp(2rem, 6vw, 4rem);
+  height: 60px;
+}
+.make-wire path {
+  fill: none;
+  stroke: var(--faint);
+  stroke-dasharray: 4 4;
+}
+.make-card svg:not(.make-wire) {
+  flex: none;
+  width: 15px;
+  height: 15px;
+  fill: none;
+  stroke: var(--coral);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.make-wire path.pulse,
+.connect-fan .pulse {
+  fill: none;
+  stroke: var(--coral);
+  stroke-width: 1.5;
+  stroke-dasharray: 14 200;
+  stroke-dashoffset: 14;
+  animation: pulse 2.6s cubic-bezier(0.5, 0, 0.4, 1) infinite;
+}
+@keyframes pulse {
+  70%,
+  to {
+    stroke-dashoffset: -100;
+  }
+}
+.gfx-run {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0;
+  width: min(100%, 20rem);
+}
+.gfx-run p {
+  margin-bottom: 6px;
+  color: var(--soft);
+  font-weight: var(--medium);
+}
+.gfx-run li {
+  display: grid;
+  grid-template-columns: 1.1rem 1fr auto;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.28rem 0;
+  font-size: 14px;
+}
+.gfx-run li b {
+  font-weight: var(--medium);
+}
+.gfx-run li span {
+  color: var(--faint);
+  font-size: 13px;
+}
+.gfx-run em {
+  display: grid;
+  place-items: center;
+}
+.gfx-run em i {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--coral);
+  animation: blink 1.2s ease-in-out infinite alternate;
+}
+@keyframes blink {
+  to {
+    opacity: 0.3;
+  }
+}
+.gfx-run [data-state="writing"] span {
+  color: var(--ink);
+}
+.gfx-run [data-state="queued"] {
+  color: var(--faint);
+}
+.gfx-run [data-state="queued"] em i {
+  width: 6px;
+  height: 6px;
+  border: 1.5px solid var(--faint);
+  background: none;
+  animation: none;
+}
+.make-copy {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+}
+.make-copy .tabs {
+  justify-content: start;
+  margin-bottom: clamp(1.5rem, 3vw, 2rem);
+}
+.make-text {
+  display: grid;
+}
+.make-text > div {
+  grid-area: 1 / 1;
+  visibility: hidden;
+  opacity: 0;
+  translate: 0 8px;
+}
+.make-text > .is-on {
+  visibility: visible;
+  opacity: 1;
+  translate: 0;
+  transition:
+    opacity 0.35s,
+    translate 0.5s var(--drift);
+}
+.make-text h3 {
+  margin-bottom: 0.6rem;
+  font-size: var(--h3);
+  letter-spacing: var(--track-md);
+  line-height: 1.2;
+}
+.make-text p {
+  max-width: 38ch;
+  color: var(--soft);
+  line-height: 1.6;
+}
+@media (min-width: 700px) and (max-width: 959px) {
+  .make-copy {
+    display: grid;
+    grid-template-columns: 18rem minmax(0, 1fr);
+    gap: 1.5rem;
+  }
+  .make-copy .tabs {
+    align-self: start;
+    margin: 0;
+  }
+}
+@media (min-width: 60rem) {
+  .make-cols {
+    grid-template-columns: minmax(0, 8fr) minmax(0, 5fr);
+    gap: clamp(3rem, 4.5vw, 4rem);
+  }
+}
+
+@media (max-width: 480px) {
+  .make-stage {
+    padding: 0.5rem;
+  }
+  .make-card {
+    padding: 1rem 0.75rem;
+  }
+  .gfx {
+    gap: 4px;
+    font-size: 12px;
+  }
+  .gfx .mini {
+    flex: 1 1 0;
+    width: auto;
+    min-width: 0;
+    padding: 10px 8px;
+  }
+  .gfx .mini-brief {
+    flex: none;
+    font-size: 12px;
+  }
+  .mini-brief span {
+    gap: 6px;
+  }
+  .make-wire {
+    width: 24px;
+  }
+}
+@media (max-width: 480px) {
+  .make .tabs button {
+    padding-inline: 12px;
+  }
+}

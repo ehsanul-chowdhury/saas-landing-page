@@ -1,0 +1,78 @@
+.cta {
+  position: relative;
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  height: 48px;
+  padding-inline: 20px;
+  overflow: hidden;
+  border-radius: var(--radius-sm);
+  background: var(--accent);
+  color: #fff;
+  font-size: 15px;
+  font-weight: var(--medium);
+  transition:
+    background-color 0.2s,
+    color 0.2s,
+    scale 0.2s;
+}
+.cta-inverted {
+  background: #fff;
+  color: var(--accent);
+}
+.cta-quiet {
+  background: var(--accent-tint);
+  color: var(--accent);
+}
+.cta-inverted:focus-visible {
+  outline-color: #fff;
+}
+.cta:active {
+  scale: 0.97;
+}
+.cta-clip {
+  position: relative;
+  display: block;
+  height: 1.4em;
+  line-height: 1.4;
+  overflow: hidden;
+}
+.cta-line {
+  display: flex;
+  white-space: pre;
+}
+.cta-line + .cta-line {
+  position: absolute;
+  inset: 100% 0 auto;
+}
+.cta-char {
+  display: inline-block;
+  transition: transform 0.34s var(--drift) calc(var(--i) * 5ms);
+}
+.cta-bands {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 320px;
+  height: 40px;
+  fill: var(--coral);
+  pointer-events: none;
+}
+.cta-bands path {
+  opacity: 0;
+  transform: translateY(4px);
+  transition:
+    opacity 0.45s,
+    transform 0.45s var(--drift);
+}
+@media (hover: hover) {
+  .cta:hover .cta-char {
+    transform: translateY(-100%);
+  }
+  .cta:hover .cta-bands path {
+    opacity: 1;
+    transform: none;
+    transition-delay: calc(var(--r) * 26ms);
+  }
+}

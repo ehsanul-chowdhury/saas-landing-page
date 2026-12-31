@@ -1,0 +1,128 @@
+.faq {
+  width: var(--wide);
+  margin-inline: auto;
+  padding: clamp(5rem, 11vw, 8.5rem) var(--pad) 0;
+}
+.faq-body {
+  display: grid;
+  grid-template-columns: minmax(0, 8fr) minmax(0, 4fr);
+  gap: clamp(2.5rem, 5vw, 4.5rem);
+}
+.faq-row {
+  background: var(--dash-h) top / 100% 1px no-repeat;
+}
+.faq-row:last-child {
+  background:
+    var(--dash-h) top / 100% 1px no-repeat,
+    var(--dash-h) bottom / 100% 1px no-repeat;
+}
+.faq-row button {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  width: 100%;
+  min-height: 60px;
+  padding-block: 0.9rem;
+  color: var(--soft);
+  font-size: 1.125rem;
+  font-weight: var(--medium);
+  letter-spacing: var(--track-md);
+  line-height: 1.3;
+  text-align: left;
+  transition: color 0.2s;
+}
+.faq-row button::before {
+  content: "";
+  flex: none;
+  width: 9px;
+  height: 9px;
+  background: #cfcac3;
+  transition: background-color 0.2s;
+}
+.faq-row button:hover,
+.faq-row.is-open button {
+  color: var(--ink);
+}
+.faq-row.is-open button::before {
+  background: var(--coral);
+}
+.faq-row svg {
+  flex: none;
+  width: 30px;
+  height: 30px;
+  margin-left: auto;
+  padding: 9px;
+  border-radius: 999px;
+  background: var(--paper-2);
+  stroke: var(--ink);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  transition:
+    rotate 0.42s var(--drift),
+    background-color 0.2s,
+    stroke 0.2s,
+    opacity 0.2s;
+}
+.faq-row button:hover svg {
+  background: var(--ink);
+  stroke: #fff;
+}
+.faq-row.is-open svg {
+  rotate: 45deg;
+  opacity: 0;
+}
+.faq-row.is-open button:is(:hover, :focus-visible) svg {
+  opacity: 1;
+}
+.faq-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  visibility: hidden;
+  transition:
+    grid-template-rows 0.42s var(--drift),
+    visibility 0.42s;
+}
+.faq-row.is-open .faq-panel {
+  grid-template-rows: 1fr;
+  visibility: visible;
+  transition-duration: 0.52s;
+}
+.faq-panel > div {
+  overflow: hidden;
+}
+.faq-panel p {
+  max-width: 40rem;
+  padding: 0.25rem 0 1.5rem calc(9px + 0.75rem);
+  color: var(--soft);
+  line-height: 1.55;
+}
+.faq aside {
+  position: sticky;
+  top: 6rem;
+  align-self: start;
+  display: flex;
+  flex-direction: column;
+  padding: clamp(1.25rem, 2.4vw, 2rem);
+  border-radius: var(--radius);
+  background: var(--ink);
+  color: #eceef2;
+}
+.faq aside h3 {
+  margin-bottom: 0.5rem;
+  color: #fff;
+  font-size: 1.5rem;
+  letter-spacing: var(--track-md);
+  line-height: 1.2;
+}
+.faq aside a {
+  align-self: start;
+  margin-top: 1.5rem;
+}
+@media (max-width: 899px) {
+  .faq-body {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .faq aside {
+    position: static;
+  }
+}

@@ -1,0 +1,71 @@
+.hero {
+  position: relative;
+  padding: clamp(3.5rem, 8vh, 6rem) 0 3rem;
+}
+.hero-copy {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.25rem;
+  max-width: 54rem;
+  margin: 0 auto;
+  padding-inline: 1rem;
+  text-align: center;
+}
+.hero h1 {
+  max-width: 22ch;
+  font-size: var(--h1);
+  letter-spacing: var(--track-xl);
+  line-height: 1;
+  text-wrap: balance;
+}
+.hero-sub {
+  max-width: 44rem;
+  color: var(--soft);
+  font-size: clamp(1rem, 1.5vw, 1.125rem);
+  line-height: 1.55;
+  text-wrap: balance;
+}
+.hero-sub strong {
+  color: var(--ink);
+  font-weight: var(--semibold);
+}
+.hero-note {
+  margin-top: -0.25rem;
+}
+.hero-note {
+  color: var(--soft);
+  font-size: 13px;
+}
+.hero-actions {
+  display: flex;
+  gap: 0.75rem;
+}
+.hero-mobile {
+  display: none;
+  width: 100%;
+  font-size: 14px;
+  color: var(--soft);
+}
+.hero-mobile .email-form {
+  margin-top: 0.75rem;
+}
+@media (max-width: 767px) {
+  .hero-copy {
+    padding-inline: var(--gutter);
+  }
+  .hero-actions {
+    display: none;
+  }
+  .hero-mobile {
+    display: block;
+  }
+  .hero-demo {
+    width: 100%;
+    margin-top: 8px;
+  }
+  .hero-note {
+    text-wrap: balance;
+  }
+}

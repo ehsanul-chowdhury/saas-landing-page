@@ -1,0 +1,22 @@
+.close {
+  margin-top: clamp(5rem, 11vw, 8.5rem);
+}
+.close-plate {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.75rem;
+  width: min(40rem, 100% - 1.5rem);
+  margin-inline: auto;
+  padding: clamp(2.5rem, 5vw, 3.75rem) clamp(2rem, 4vw, 3rem);
+  border-radius: var(--radius);
+  background: var(--accent);
+  color: #fff;
+  text-align: center;
+}
+.close h2 {
+  max-width: 18ch;
+  font-size: var(--h2);
+  letter-spacing: var(--track-lg);
+  line-height: 1.1;
+}

@@ -1,0 +1,83 @@
+.email-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  max-width: 30rem;
+}
+.email-form label {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: var(--medium);
+}
+.email-form input {
+  flex: 1;
+  min-width: 0;
+  height: 48px;
+  padding: 0 14px;
+  border: 1px solid #b2b8c2;
+  border-radius: var(--radius-sm);
+  background: var(--bright);
+  color: var(--ink);
+  font: inherit;
+  font-size: 15px;
+}
+.email-form input[aria-invalid="true"] {
+  border-color: #b42318;
+  outline-color: #b42318;
+}
+.email-form input::placeholder {
+  color: var(--faint);
+}
+.email-form button {
+  height: 48px;
+  padding: 0 20px;
+  border-radius: var(--radius-sm);
+  background: var(--accent);
+  color: #fff;
+  font-size: 15px;
+  font-weight: var(--medium);
+  transition:
+    background-color 0.15s,
+    color 0.15s;
+}
+.email-form button:hover {
+  background: var(--accent-deep);
+}
+.email-form button:disabled {
+  background: var(--accent-tint);
+  color: var(--accent-deep);
+  cursor: default;
+}
+.email-form:not(.is-stacked):has(input:placeholder-shown) button {
+  background: var(--accent-tint);
+  color: var(--accent-deep);
+}
+.email-form.is-stacked .email-row {
+  flex-direction: column;
+  max-width: none;
+}
+.email-form.is-stacked input {
+  flex: none;
+}
+@media (pointer: coarse) {
+  .email-form input {
+    font-size: 16px;
+  }
+}
+.form-error {
+  flex-basis: 100%;
+  order: 1;
+  margin-top: 0 !important;
+  color: #b42318 !important;
+  font-size: 13px;
+}
+.form-done {
+  color: var(--ink) !important;
+  font-size: 14px !important;
+}
+.is-stacked .form-error {
+  flex-basis: auto;
+  order: 0;
+}

@@ -1,0 +1,76 @@
+.walk {
+  padding-top: clamp(5rem, 11vw, 8.5rem);
+}
+.walk .split-head {
+  width: var(--wide);
+  margin-inline: auto;
+  padding-inline: var(--pad);
+}
+.walk .stage-mat {
+  padding: var(--pad);
+}
+.walk-media {
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: var(--radius-in);
+  background: var(--surface);
+}
+.walk-media .shots {
+  height: 100%;
+}
+.walk-media .shot-slot {
+  aspect-ratio: auto;
+  height: 100%;
+  border-radius: 0;
+}
+.walk-media button {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+}
+.walk-media button:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: -5px;
+}
+.walk-media img {
+  object-fit: cover;
+}
+.walk-ui {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.85rem;
+  background: rgb(16 18 22 / 0.4);
+  color: #fff;
+  font-size: 15px;
+  font-weight: var(--medium);
+  transition: background 0.7s var(--drift);
+}
+.walk-ui i {
+  display: grid;
+  place-items: center;
+  width: clamp(3.25rem, 5vw, 4rem);
+  aspect-ratio: 1;
+  border-radius: 999px;
+  background: var(--coral);
+  color: var(--ink);
+  transition: scale 0.7s var(--drift);
+}
+.walk-ui svg {
+  width: 42%;
+}
+.walk-media button:hover .walk-ui {
+  background: rgb(16 18 22 / 0.3);
+}
+.walk-media button:hover i {
+  scale: 1.06;
+}
+@media (max-width: 40rem) {
+  .walk-media {
+    aspect-ratio: 4 / 5;
+  }
+}

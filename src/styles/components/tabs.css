@@ -1,0 +1,126 @@
+.tabs {
+  container-type: inline-size;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+.tabbar {
+  position: relative;
+  display: inline-flex;
+  gap: 4px;
+  min-width: 0;
+  padding: 4px;
+  overflow-x: auto;
+  border-radius: var(--radius-in);
+  background: var(--paper-2);
+  scrollbar-width: none;
+}
+.tabbar.more-right {
+  mask-image: linear-gradient(90deg, #000 calc(100% - 3.5rem), transparent);
+}
+.tabbar.more-left {
+  mask-image: linear-gradient(270deg, #000 calc(100% - 3.5rem), transparent);
+}
+.tabbar.more-left.more-right {
+  mask-image: linear-gradient(90deg, transparent, #000 3.5rem calc(100% - 3.5rem), transparent);
+}
+.tabbar::-webkit-scrollbar {
+  display: none;
+}
+.tabbar button {
+  position: relative;
+  z-index: 1;
+  padding: 8px 14px;
+  border-radius: 8px;
+  color: var(--faint);
+  font-size: 14px;
+  font-weight: var(--medium);
+  line-height: 21px;
+  white-space: nowrap;
+  transition: color 0.13s;
+}
+.tabbar button::before {
+  content: "";
+  position: absolute;
+  inset: -4px 0;
+}
+.tabbar button:hover {
+  color: var(--soft);
+}
+.tabbar button[aria-pressed="true"] {
+  color: var(--ink);
+}
+.tabbar button:focus-visible {
+  outline-offset: -2px;
+}
+.tab-pill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  border-radius: 8px;
+  background: var(--bright);
+  transition:
+    transform 0.45s var(--drift),
+    width 0.45s var(--drift);
+}
+.tab-control {
+  position: relative;
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  background: var(--bright);
+}
+.make .tab-next {
+  background: var(--paper-2);
+}
+@container (max-width: 21.5rem) {
+  .tab-next {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tab-play {
+    display: none;
+  }
+}
+.play-icon {
+  width: 16px;
+  height: 16px;
+  fill: currentColor;
+}
+.ring {
+  position: absolute;
+  inset: 0;
+  rotate: -90deg;
+}
+.ring circle {
+  fill: none;
+  stroke-width: 3;
+}
+.ring-track {
+  stroke: var(--accent-mid);
+}
+.ring-fill {
+  stroke: var(--coral);
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: ring linear forwards;
+}
+@keyframes ring {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+.arrow {
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}

@@ -1,0 +1,144 @@
+.pricing {
+  width: var(--wide);
+  margin-inline: auto;
+  padding: clamp(5rem, 11vw, 8.5rem) var(--pad) 0;
+}
+.plans {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(0.75rem, 1.4vw, 1.25rem);
+}
+.plan {
+  display: flex;
+  flex-direction: column;
+  padding: clamp(1.25rem, 2.4vw, 2rem);
+  color: var(--soft);
+  font-size: 15px;
+  line-height: 1.45;
+}
+.plan h3 {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  color: var(--ink);
+  font-size: 1.25rem;
+  letter-spacing: var(--track-md);
+  line-height: 28px;
+}
+.plan h3 span {
+  padding: 0 10px;
+  border-radius: 999px;
+  background: #fff;
+  color: var(--ink);
+  font-size: 13px;
+  letter-spacing: 0;
+}
+.plan-line {
+  max-width: 28ch;
+  min-height: 2.9em;
+  margin-top: 0.4rem;
+}
+.plan-price {
+  margin-block: 1.75rem 1.5rem;
+  font-size: 14px;
+}
+.plan-price strong {
+  display: block;
+  margin-bottom: 0.35rem;
+  color: var(--ink);
+  font-size: clamp(2.75rem, 4.6vw, 4rem);
+  font-weight: var(--medium);
+  letter-spacing: var(--track-xl);
+  line-height: 1;
+}
+.plan-cta .cta-bands {
+  width: 100%;
+  min-width: 384px;
+  height: auto;
+}
+.plan-lead {
+  margin-block: 1.75rem 0.9rem;
+  color: var(--ink);
+  font-weight: var(--medium);
+}
+.plan ul {
+  display: grid;
+  gap: 0.7rem;
+}
+.plan li {
+  display: grid;
+  grid-template-columns: 16px 1fr;
+  gap: 10px;
+}
+.plan li svg {
+  width: 16px;
+  height: 16px;
+  margin-top: 3px;
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.plan.is-featured {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: #cfd0d4;
+}
+.is-featured li svg {
+  stroke: #fff;
+}
+.is-featured :is(h3, .plan-price strong, .plan-lead) {
+  color: #fff;
+}
+.plan-more {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+  margin-top: clamp(0.75rem, 1.4vw, 1.25rem);
+  padding: 1.25rem clamp(1.25rem, 2.4vw, 2rem);
+  color: var(--soft);
+  font-size: 15px;
+}
+.plan-more b {
+  color: var(--ink);
+  font-weight: var(--medium);
+}
+@media (max-width: 899px) {
+  .plans {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .plan-line {
+    min-height: 0;
+  }
+}
+@media (min-width: 700px) and (max-width: 899px) {
+  .plans {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .plan-line {
+    min-height: 2.9em;
+  }
+  .plan:last-child {
+    display: grid;
+    grid-column: 1 / -1;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: calc(clamp(1.25rem, 2.4vw, 2rem) * 2 + clamp(0.75rem, 1.4vw, 1.25rem));
+  }
+  .plan:last-child .plan-lead {
+    grid-area: 1 / 2;
+    margin: 0 0 0.75rem;
+  }
+  .plan:last-child ul {
+    grid-area: 2 / 2 / span 3;
+    align-content: start;
+  }
+}
+@media (max-width: 40rem) {
+  .plan-more {
+    flex-direction: column;
+    align-items: start;
+  }
+}

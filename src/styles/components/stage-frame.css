@@ -1,0 +1,61 @@
+.stage-frame {
+  position: relative;
+  z-index: 5;
+  width: var(--wide);
+  margin-inline: auto;
+}
+.stage-marks {
+  display: contents;
+}
+.stage-line {
+  position: absolute;
+  left: 50%;
+  z-index: 2;
+  width: 100vw;
+  height: 1px;
+  translate: -50%;
+  background: var(--dash-h);
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  pointer-events: none;
+}
+.stage-top {
+  top: 0;
+}
+.stage-bottom {
+  bottom: 0;
+}
+.stage-node {
+  position: absolute;
+  z-index: 5;
+  width: 8px;
+  height: 8px;
+  background: var(--dither-a);
+  pointer-events: none;
+}
+.n-tl {
+  top: -4px;
+  left: -4px;
+}
+.n-tr {
+  top: -4px;
+  right: -4px;
+}
+.n-bl {
+  bottom: -4px;
+  left: -4px;
+}
+.n-br {
+  bottom: -4px;
+  right: -4px;
+}
+.stage-mat {
+  position: relative;
+  overflow: hidden;
+  padding-block: clamp(2.5rem, 6vw, 4.5rem);
+  background: var(--coral) url("/images/dither/coral.png") center / cover;
+  image-rendering: pixelated;
+}
+.stage-mat > :not(.dither) {
+  position: relative;
+  z-index: 1;
+}
